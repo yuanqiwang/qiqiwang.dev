@@ -74,7 +74,8 @@ nav a:hover,nav a:focus-visible{color:var(--v)}
 .about .lead{font-size:clamp(21px,2.4vw,27px);line-height:1.4;margin:0}
 .about .lead em{font-style:normal;color:var(--v)}
 .about p{margin:0 0 16px;max-width:62ch}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;padding:0;list-style:none}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px;padding:0;list-style:none}
+.skh{font-family:inherit;font-size:15px;font-weight:500;color:var(--soft);margin:20px 0 10px}
 .chips li{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:15px;font-weight:500}
 @media(max-width:760px){.about .wrap{grid-template-columns:1fr}}
 </style>
@@ -88,8 +89,13 @@ nav a:hover,nav a:focus-visible{color:var(--v)}
       <p>I'm a data engineer and analytics lead with more than ten years of experience across economic consulting, financial services, pharma, fintech and big tech. Today I build production data pipelines, metrics frameworks and internal tools at Google.</p>
       <p>I trained as an economist and earned a Master of Public Policy from the University of Chicago, and that still shapes how I work: start from the question, measure it rigorously, and make the answer usable by the people who have to act on it. Along the way I've founded an analytics function, launched a company's first A/B tests, led and mentored analysts, and shipped product code to millions of users.</p>
       <p>Now I'm moving into AI safety. The field needs what I've spent my career on: careful measurement, well-designed experiments, reliable data pipelines, and a clear path from evidence to policy. Building AI agents at Google showed me both how capable these systems are and how much depends on evaluating them well.</p>
+      <h3 class="skh">AI and evaluation</h3>
       <ul class="chips">
-        <li>SQL</li><li>Python</li><li>Data pipelines</li><li>dbt</li><li>Metrics design</li><li>A/B testing</li><li>Forecasting</li><li>Dashboards and BI</li><li>Tableau</li><li>SAS</li><li>App Engine</li><li>AppSheet</li><li>AI agents</li><li>TypeScript</li><li>Go</li>
+        <li>LLM evaluation</li><li>Inspect</li><li>AI agents</li><li>LLM APIs</li><li>Prompt design</li><li>Preregistered experiments</li><li>Statistical inference</li><li>Machine learning</li><li>English and Mandarin evaluation</li>
+      </ul>
+      <h3 class="skh">Data and engineering</h3>
+      <ul class="chips">
+        <li>SQL</li><li>Python</li><li>Data pipelines</li><li>Metrics design</li><li>A/B testing</li><li>Forecasting</li><li>Dashboards and BI</li><li>Tableau</li><li>SAS</li><li>App Engine</li><li>AppSheet</li><li>TypeScript</li><li>Go</li>
       </ul>
     </div>
   </div>
@@ -245,7 +251,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
 <script>
 {
 const roles=[
-  {when:"Now",title:"Data Engineer",org:"Google",text:"Own end-to-end metrics definitions with product and engineering partners, and design and run production data pipelines. Build internal apps on App Engine, AppSheet self-serve tools for non-technical teams, and AI agents that automate analysis work."},
+  {when:"Now",title:"Senior Data Engineer",org:"Google",text:"Own metrics from end to end: agree with product and engineering partners on what to measure, then build and run the production pipelines that compute it. Turn that data into tools people use every day, from internal apps on App Engine and self-serve AppSheet tools for non-technical teams to AI agents that take over recurring analysis."},
   {when:"Fintech",title:"Product Analytics Manager, founding analytics member",org:"Lendbuzz",text:"Built the analytics function from the ground up: chose and rolled out a new BI tool, defined core metrics like the conversion funnel, and built the dashboards leadership used to decide. Launched the company's first A/B tests and experimentation guidelines, and led and mentored a team of analysts."},
   {when:"Fintech",title:"Software Engineer, Link Success",org:"Plaid",text:"Built, tested and shipped features across the front end (TypeScript, React) and back end (Go) in a CI/CD environment, improving the experience and conversion for millions of users."},
   {when:"Pharma",title:"Associate Manager, Insights and Analytics",org:"Astellas Pharma US · Chicago",text:"Drove growth strategy with cross-functional partners. Ran A/B tests and segmentation in SQL and Python, led dashboard development, and trained teams and vendors to use data well."},
