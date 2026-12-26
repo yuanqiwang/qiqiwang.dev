@@ -150,6 +150,9 @@ nav a:hover,nav a:focus-visible{color:var(--v)}
 .card .stack{display:flex;flex-wrap:wrap;gap:6px;font-size:14px;font-weight:500}
 .card .stack span{background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:2px 8px}
 .card .more{display:inline-block;margin-top:16px;font-weight:500;color:var(--v)}
+.earlier{font-size:clamp(24px,2.6vw,30px);margin:44px 0 18px}
+.earlier+.grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}
+.card:not(.feat)>div{display:flex;flex-direction:column;flex:1}.card:not(.feat)>div .more{margin-top:auto;padding-top:16px}
 .card.feat{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)}
 .card.feat svg{height:100%;min-height:220px}
 .card.feat h3{font-size:clamp(28px,3.4vw,38px)}
@@ -180,21 +183,16 @@ nav a:hover,nav a:focus-visible{color:var(--v)}
           <div class="stack"><span>Python</span><span>Inspect</span><span>Preregistration</span><span>Paired bootstrap</span></div>
           <a class="more" href="https://github.com/yuanqiwang/bilingual-caving-eval">Read the study and code</a></div>
       </article>
-      <article class="card">
-        <svg viewBox="0 0 320 170" aria-hidden="true">
-          <g fill="var(--ink)"><rect x="24" y="96" width="22" height="60"/><rect x="50" y="70" width="22" height="86"/><rect x="76" y="40" width="26" height="116"/><rect x="106" y="80" width="22" height="76"/><rect x="132" y="58" width="22" height="98"/></g>
-          <g fill="#0a8f9a"><rect x="180" y="30" width="116" height="16" rx="4"/><rect x="180" y="56" width="92" height="16" rx="4"/><rect x="180" y="82" width="70" height="16" rx="4"/><rect x="180" y="108" width="48" height="16" rx="4"/><rect x="180" y="134" width="30" height="16" rx="4"/></g>
-          <circle cx="160" cy="34" r="16" fill="var(--bg)" stroke="var(--ink)" stroke-width="3"/><path d="M160 24v10l7 5" stroke="var(--ink)" stroke-width="3" fill="none" stroke-linecap="round"/>
-        </svg>
-        <div><h3>How fast does Chicago answer 311?</h3><p>A daily pipeline that measures how quickly the city closes service requests, and whether neighborhoods wait different amounts of time for the same service. Incremental loads, tested dbt models, and a public dashboard that updates itself.</p><div class="stack"><span>Python</span><span>DuckDB</span><span>dbt</span><span>GitHub Actions</span></div></div>
-      </article>
+    </div>
+    <h3 class="earlier">Earlier software engineering projects</h3>
+    <div class="grid">
       <article class="card">
         <svg viewBox="0 0 320 170" aria-hidden="true">
           <rect x="20" y="30" width="80" height="110" rx="8" fill="#0a8f9a"/><rect x="120" y="20" width="80" height="130" rx="8" fill="var(--ink)"/><rect x="220" y="30" width="80" height="110" rx="8" fill="#5fc9cc"/>
           <circle cx="160" cy="70" r="18" fill="#0a8f9a"/><path d="M130 140l22-30 14 18 10-12 24 24z" fill="#cdeff0"/>
           <circle cx="146" cy="160" r="4" fill="var(--ink)"/><circle cx="160" cy="160" r="4" fill="#0a8f9a"/><circle cx="174" cy="160" r="4" fill="var(--ink)"/>
         </svg>
-        <div><h3>Fan art gallery</h3><p>A website where fans share their artwork, with a carousel, posts, widgets and an upload form. I built and deployed it.</p><div class="stack"><span>Next.js</span><span>GraphQL</span></div></div>
+        <div><h3>Fan art gallery</h3><p>A website where fans share their artwork, with a carousel, posts, widgets and an upload form. I built and deployed it.</p><div class="stack"><span>Next.js</span><span>GraphQL</span></div><a class="more" href="https://github.com/yuanqiwang/genshinfanart">View code</a></div>
       </article>
       <article class="card">
         <svg viewBox="0 0 320 170" aria-hidden="true">
@@ -202,7 +200,7 @@ nav a:hover,nav a:focus-visible{color:var(--v)}
           <g fill="var(--ink)"><rect x="170" y="45" width="12" height="80" rx="6"/><rect x="192" y="60" width="12" height="50" rx="6"/><rect x="214" y="30" width="12" height="110" rx="6"/><rect x="236" y="55" width="12" height="60" rx="6"/><rect x="258" y="70" width="12" height="30" rx="6"/><rect x="280" y="62" width="12" height="46" rx="6"/></g>
           <circle cx="160" cy="85" r="22" fill="var(--bg)" stroke="var(--ink)" stroke-width="3"/><path d="M154 74v22l18-11z" fill="var(--ink)"/>
         </svg>
-        <div><h3>Music remix app</h3><p>A full-stack app, built with a team, where people listen to other users' music and remix it.</p><div class="stack"><span>Full stack</span><span>Team build</span></div></div>
+        <div><h3>Music remix app</h3><p>A full-stack app, built with a team, where people listen to other users' music and remix it.</p><div class="stack"><span>Full stack</span><span>Team build</span></div><a class="more" href="https://github.com/rpp31-boc-atropos/SoundTok-Frontend">View code</a></div>
       </article>
       <article class="card">
         <svg viewBox="0 0 320 170" aria-hidden="true">
@@ -211,7 +209,7 @@ nav a:hover,nav a:focus-visible{color:var(--v)}
           <path d="M110 80h50" stroke="#0a8f9a" stroke-width="6" stroke-linecap="round"/><path d="M152 70l14 10-14 10z" fill="#0a8f9a"/>
           <g fill="#0a8f9a"><rect x="180" y="40" width="110" height="16" rx="4"/><rect x="180" y="64" width="90" height="16" rx="4" opacity=".75"/><rect x="180" y="88" width="70" height="16" rx="4" opacity=".55"/><rect x="180" y="112" width="50" height="16" rx="4" opacity=".4"/></g>
         </svg>
-        <div><h3>E-commerce data service</h3><p>A microservice for an online store, built with a team. I designed the schema and automated an ETL process for 20M rows using a MongoDB aggregation pipeline.</p><div class="stack"><span>MongoDB</span><span>ETL</span><span>Back end</span></div></div>
+        <div><h3>E-commerce data service</h3><p>A back-end service for an online store that handles over 1,000 requests a second at under 10ms. I designed the schema, automated an ETL process for 20M+ rows with a MongoDB aggregation pipeline, and scaled it on AWS with NGINX load balancing and Redis caching.</p><div class="stack"><span>MongoDB</span><span>ETL</span><span>AWS</span><span>Redis</span></div><a class="more" href="https://github.com/yuanqiwang/micro-service-atelier">View code</a></div>
       </article>
       <article class="card">
         <svg viewBox="0 0 320 170" aria-hidden="true">
@@ -219,7 +217,7 @@ nav a:hover,nav a:focus-visible{color:var(--v)}
           <rect x="30" y="64" width="160" height="24" rx="6" fill="var(--ink)"/><rect x="30" y="96" width="200" height="24" rx="6" fill="var(--ink)" opacity=".6"/><rect x="30" y="128" width="130" height="24" rx="6" fill="var(--ink)" opacity=".35"/>
           <rect x="196" y="72" width="100" height="74" rx="10" fill="#0a8f9a"/><text x="246" y="122" text-anchor="middle" font-family="Sofia Sans Condensed,sans-serif" font-weight="600" font-size="40" fill="#fff">Q&amp;A</text>
         </svg>
-        <div><h3>Product Q&amp;A</h3><p>The questions-and-answers section of a store's product page, with scrolling content, modal pop-ups and search.</p><div class="stack"><span>React</span><span>Front end</span></div></div>
+        <div><h3>Product Q&amp;A</h3><p>The questions-and-answers section of a store's product page, with scrolling content, modal pop-ups and search.</p><div class="stack"><span>React</span><span>Front end</span></div><a class="more" href="https://github.com/yuanqiwang/ecommerce-atelier">View code</a></div>
       </article>
     </div>
   </div>
