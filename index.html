@@ -49,7 +49,7 @@ nav a:hover,nav a:focus-visible{color:var(--v)}
 .hero figure{margin:0;justify-self:center;width:min(100%,380px);aspect-ratio:1;border-radius:50%;background:var(--v2);overflow:hidden;border:6px solid var(--v)}
 .hero figure img{width:100%;height:100%;object-fit:cover;display:block}
 @media(max-width:760px){.hero .wrap{grid-template-columns:1fr}.hero figure{order:-1;width:min(60%,240px);justify-self:start}}
-.hero h1{font-size:clamp(64px,13vw,176px);letter-spacing:-.01em}
+.hero h1{font-size:clamp(48px,7vw,88px);letter-spacing:-.01em}
 .hero p{font-size:clamp(19px,2.2vw,24px);max-width:34ch;margin:18px 0 0}
 .hero .tag{font-size:16px;color:var(--soft);margin-top:10px}
 .btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
@@ -157,8 +157,9 @@ nav a:hover,nav a:focus-visible{color:var(--v)}
 .card .stack span{background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:2px 8px}
 .card .more{display:inline-block;margin-top:16px;font-weight:500;color:var(--v)}
 .earlier{font-size:clamp(24px,2.6vw,30px);margin:44px 0 18px}
-.earlier+.grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}
-.card:not(.feat)>div{display:flex;flex-direction:column;flex:1}.card:not(.feat)>div .more{margin-top:auto;padding-top:16px}
+.earlier+.grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));align-items:start}
+.earlier+.grid h3{font-size:22px}
+.card:not(.feat)>div .more{margin-top:12px}
 .card.feat{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)}
 .card.feat svg{height:100%;min-height:220px}
 .card.feat h3{font-size:clamp(28px,3.4vw,38px)}
@@ -206,36 +207,15 @@ nav a:hover,nav a:focus-visible{color:var(--v)}
     <h3 class="earlier">Earlier software engineering projects</h3>
     <div class="grid">
       <article class="card">
-        <svg viewBox="0 0 320 170" aria-hidden="true">
-          <rect x="20" y="30" width="80" height="110" rx="8" fill="#0a8f9a"/><rect x="120" y="20" width="80" height="130" rx="8" fill="var(--ink)"/><rect x="220" y="30" width="80" height="110" rx="8" fill="#5fc9cc"/>
-          <circle cx="160" cy="70" r="18" fill="#0a8f9a"/><path d="M130 140l22-30 14 18 10-12 24 24z" fill="#cdeff0"/>
-          <circle cx="146" cy="160" r="4" fill="var(--ink)"/><circle cx="160" cy="160" r="4" fill="#0a8f9a"/><circle cx="174" cy="160" r="4" fill="var(--ink)"/>
-        </svg>
         <div><h3>Fan art gallery</h3><p>A website where fans share their artwork, with a carousel, posts, widgets and an upload form. I built and deployed it.</p><div class="stack"><span>Next.js</span><span>GraphQL</span></div><a class="more" href="https://github.com/yuanqiwang/genshinfanart">View code</a></div>
       </article>
       <article class="card">
-        <svg viewBox="0 0 320 170" aria-hidden="true">
-          <g fill="#0a8f9a"><rect x="30" y="70" width="12" height="30" rx="6"/><rect x="52" y="50" width="12" height="70" rx="6"/><rect x="74" y="35" width="12" height="100" rx="6"/><rect x="96" y="55" width="12" height="60" rx="6"/><rect x="118" y="40" width="12" height="90" rx="6"/><rect x="140" y="65" width="12" height="40" rx="6"/></g>
-          <g fill="var(--ink)"><rect x="170" y="45" width="12" height="80" rx="6"/><rect x="192" y="60" width="12" height="50" rx="6"/><rect x="214" y="30" width="12" height="110" rx="6"/><rect x="236" y="55" width="12" height="60" rx="6"/><rect x="258" y="70" width="12" height="30" rx="6"/><rect x="280" y="62" width="12" height="46" rx="6"/></g>
-          <circle cx="160" cy="85" r="22" fill="var(--bg)" stroke="var(--ink)" stroke-width="3"/><path d="M154 74v22l18-11z" fill="var(--ink)"/>
-        </svg>
         <div><h3>Music remix app</h3><p>A full-stack app, built with a team, where people listen to other users' music and remix it.</p><div class="stack"><span>Full stack</span><span>Team build</span></div><a class="more" href="https://github.com/rpp31-boc-atropos/SoundTok-Frontend">View code</a></div>
       </article>
       <article class="card">
-        <svg viewBox="0 0 320 170" aria-hidden="true">
-          <g fill="var(--ink)"><ellipse cx="60" cy="50" rx="34" ry="10"/><rect x="26" y="50" width="68" height="60"/><ellipse cx="60" cy="110" rx="34" ry="10"/></g>
-          <ellipse cx="60" cy="50" rx="34" ry="10" fill="#5fc9cc"/>
-          <path d="M110 80h50" stroke="#0a8f9a" stroke-width="6" stroke-linecap="round"/><path d="M152 70l14 10-14 10z" fill="#0a8f9a"/>
-          <g fill="#0a8f9a"><rect x="180" y="40" width="110" height="16" rx="4"/><rect x="180" y="64" width="90" height="16" rx="4" opacity=".75"/><rect x="180" y="88" width="70" height="16" rx="4" opacity=".55"/><rect x="180" y="112" width="50" height="16" rx="4" opacity=".4"/></g>
-        </svg>
         <div><h3>E-commerce data service</h3><p>A back-end service for an online store that handles over 1,000 requests a second at under 10ms. I designed the schema, automated an ETL process for 20M+ rows with a MongoDB aggregation pipeline, and scaled it on AWS with NGINX load balancing and Redis caching.</p><div class="stack"><span>MongoDB</span><span>ETL</span><span>AWS</span><span>Redis</span></div><a class="more" href="https://github.com/yuanqiwang/micro-service-atelier">View code</a></div>
       </article>
       <article class="card">
-        <svg viewBox="0 0 320 170" aria-hidden="true">
-          <rect x="30" y="22" width="260" height="30" rx="15" fill="var(--bg)" stroke="var(--ink)" stroke-width="3"/><circle cx="52" cy="37" r="7" fill="none" stroke="var(--ink)" stroke-width="3"/><path d="M57 42l6 6" stroke="var(--ink)" stroke-width="3" stroke-linecap="round"/>
-          <rect x="30" y="64" width="160" height="24" rx="6" fill="var(--ink)"/><rect x="30" y="96" width="200" height="24" rx="6" fill="var(--ink)" opacity=".6"/><rect x="30" y="128" width="130" height="24" rx="6" fill="var(--ink)" opacity=".35"/>
-          <rect x="196" y="72" width="100" height="74" rx="10" fill="#0a8f9a"/><text x="246" y="122" text-anchor="middle" font-family="Sofia Sans Condensed,sans-serif" font-weight="600" font-size="40" fill="#fff">Q&amp;A</text>
-        </svg>
         <div><h3>Product Q&amp;A</h3><p>The questions-and-answers section of a store's product page, with scrolling content, modal pop-ups and search.</p><div class="stack"><span>React</span><span>Front end</span></div><a class="more" href="https://github.com/yuanqiwang/ecommerce-atelier">View code</a></div>
       </article>
     </div>
@@ -243,19 +223,16 @@ nav a:hover,nav a:focus-visible{color:var(--v)}
 </section>
 
 <style>
-.contact{background:var(--v);color:#fff}
+.contact{border-top:1px solid var(--line)}
 .contact .wrap{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:24px}
-.contact h2{color:#fff;margin:0;font-size:clamp(40px,7vw,88px)}
+.contact h2{margin:0}
 .contact p{margin:12px 0 0;font-size:19px;max-width:40ch}
-.contact .btn{border-color:#fff;color:#fff}
-.contact .btn.p{background:#fff;color:#0b1416}
-.contact .btn:hover,.contact .btn:focus-visible{background:#0b1416;border-color:#0b1416;color:#fff}
 footer{padding:22px max(5vw,16px);font-size:14px;color:var(--soft)}
 footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
 </style>
 <section id="contact" class="contact band">
   <div class="wrap">
-    <div><h2>Let's talk.</h2><p>I'm looking for roles in AI safety, especially evaluations, measurement and data infrastructure, or AI policy research. Email me at <a href="mailto:zoeywang.zw@gmail.com">zoeywang.zw@gmail.com</a>.</p></div>
+    <div><h2>Get in touch</h2><p>I'm looking for roles in AI safety, especially evaluations, measurement and data infrastructure, or AI policy research. Email me at <a href="mailto:zoeywang.zw@gmail.com">zoeywang.zw@gmail.com</a>.</p></div>
     <div class="btns"><a class="btn p" href="mailto:zoeywang.zw@gmail.com">Send an email</a><a class="btn" href="https://github.com/yuanqiwang">GitHub</a></div>
   </div>
 </section>
