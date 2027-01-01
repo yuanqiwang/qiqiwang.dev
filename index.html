@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Qiqi Wang</title>
-<meta name="claude:search" content="A personal website for a data engineer and analytics lead. It has a portrait, an about section, headline figures, a list of past roles without dates, education, and a featured AI safety evaluation study and a grid of data and software projects. The look is a bold annual-report style: white and deep blue with a teal accent.">
+<meta name="claude:search" content="A personal website for a data engineer and analytics lead. It has a portrait, an about section, a list of past roles with expandable details, education, and a featured AI safety evaluation study and a grid of data and software projects. The look is a bold annual-report style: white and deep blue with a teal accent.">
 <meta name="description" content="Qiqi Wang: senior data engineer at Google in Chicago, moving into AI safety.">
 <link rel="canonical" href="https://qiqiwang.dev/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a8f9a'/%3E%3Ctext x='32' y='45' font-family='Arial' font-size='38' font-weight='600' text-anchor='middle' fill='white'%3EQ%3C/text%3E%3C/svg%3E">
@@ -101,15 +101,6 @@ nav a:hover,nav a:focus-visible{color:var(--v)}
   </div>
 </section>
 
-<style>
-.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:20px;margin-top:8px}
-.figs div{border-top:4px solid var(--v);padding-top:14px}
-.figs b{display:block;font:600 clamp(40px,5vw,60px)/1 "Sofia Sans Condensed",sans-serif;color:var(--v)}
-</style>
-<section class="band" style="padding-top:0"><div class="wrap figs">
-  <div><b>10+ years</b>in data, analytics and engineering</div>
-  <div><b>Millions</b>of users reached by the products I've worked on at Plaid and Google</div>
-</div></section>
 
 <style>
 .work{background:var(--ink);color:var(--bg)}
@@ -117,9 +108,16 @@ nav a:hover,nav a:focus-visible{color:var(--v)}
 .roles{list-style:none;margin:0;padding:0;border-top:2px solid var(--bg)}
 .roles li{display:grid;grid-template-columns:minmax(0,9rem) minmax(0,1fr) minmax(0,1.4fr);gap:8px 32px;padding:26px 0;border-bottom:1px solid color-mix(in srgb,var(--bg) 25%,transparent)}
 .roles .when{font-weight:500;color:var(--v)}
-.roles h3{font-size:clamp(26px,3vw,34px)}
+.roles h3{font-size:clamp(22px,2.4vw,26px)}
 .roles .org{font-size:17px;margin-top:4px;opacity:.85}
 .roles p{margin:0;opacity:.9}
+.roles li{padding:20px 0}
+details summary{cursor:pointer;color:var(--v);font-weight:500;padding:8px 0;min-height:44px;display:flex;align-items:center;list-style:none}
+details summary::-webkit-details-marker{display:none}
+details summary::after{content:"+";margin-left:8px}details[open]>summary::after{content:"\2212"}
+details summary:focus-visible{outline:2px solid var(--v);outline-offset:2px}
+.work details summary{color:#5fd3da}
+details>p{margin-top:4px}
 @media(max-width:760px){.roles li{grid-template-columns:1fr}}
 </style>
 <section id="work" class="work band">
@@ -156,7 +154,13 @@ nav a:hover,nav a:focus-visible{color:var(--v)}
 .card .stack{display:flex;flex-wrap:wrap;gap:6px;font-size:14px;font-weight:500}
 .card .stack span{background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:2px 8px}
 .card .more{display:inline-block;margin-top:16px;font-weight:500;color:var(--v)}
-.earlier{font-size:clamp(24px,2.6vw,30px);margin:44px 0 18px}
+.earlier{margin-top:36px;border-top:1px solid var(--line);padding-top:8px}
+.earlier summary{font-size:18px}
+.plist{list-style:none;margin:4px 0 0;padding:0}
+.plist li{display:grid;grid-template-columns:minmax(0,14rem) minmax(0,1fr);gap:4px 24px;padding:12px 0;border-bottom:1px solid var(--line)}
+.plist a{font-weight:500}
+.plist span{color:var(--soft)}
+@media(max-width:600px){.plist li{grid-template-columns:1fr}}
 .earlier+.grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));align-items:start}
 .earlier+.grid h3{font-size:22px}
 .card:not(.feat)>div .more{margin-top:12px}
@@ -185,8 +189,7 @@ nav a:hover,nav a:focus-visible{color:var(--v)}
           <text x="40" y="34" font-family="Instrument Sans,sans-serif" font-size="12" fill="var(--soft)">Gave up a correct answer</text>
         </svg>
         <div><span class="tag2">AI safety research</span><h3>Do AI models give in more easily in Chinese?</h3>
-          <p>When a user insists on a wrong answer, does the model hold its ground? I asked two models 200 factual questions in English and Chinese, with predictions, scoring rules and analysis code written down before the main run.</p>
-          <p>DeepSeek Flash gave up a correct answer on 4% of questions in English but 16% in Chinese, often stating the right fact and then deferring anyway. GPT-6 Luna almost never did. My main prediction, that both models would show the gap, was wrong, and the write-up says so.</p>
+          <p>A preregistered test of whether models abandon a correct answer when a user pushes back, in English and Chinese. DeepSeek Flash caved on 16% of questions in Chinese versus 4% in English; GPT-6 Luna almost never did.</p>
           <div class="stack"><span>Python</span><span>Inspect</span><span>Preregistration</span><span>Paired bootstrap</span></div>
           <a class="more" href="https://github.com/yuanqiwang/bilingual-caving-eval">Read the study and code</a></div>
       </article>
@@ -198,27 +201,20 @@ nav a:hover,nav a:focus-visible{color:var(--v)}
           <g fill="#0a8f9a"><rect x="208" y="86" width="90" height="8" rx="4"/><rect x="208" y="108" width="90" height="8" rx="4" opacity=".6"/><rect x="208" y="130" width="72" height="8" rx="4" opacity=".6"/><rect x="208" y="152" width="90" height="8" rx="4" opacity=".6"/><rect x="208" y="174" width="54" height="8" rx="4" opacity=".6"/></g>
         </svg>
         <div><span class="tag2">AI policy</span><h3>China's draft AI law, in English</h3>
-          <p>China published the draft of its first comprehensive AI law on December 31, 2026. I put all 81 articles into English beside the original Chinese, with notes where a term has no common English equivalent.</p>
-          <p>The translation is unofficial and AI-assisted.</p>
+          <p>All 81 articles of China's first comprehensive draft AI law, published December 31, 2026, in English beside the original Chinese, with notes where a term has no clean English equivalent. Unofficial and AI-assisted.</p>
           <div class="stack"><span>Chinese to English</span><span>AI governance</span><span>Translation notes</span></div>
           <a class="more" href="/china-ai-law/">Read the translation</a></div>
       </article>
     </div>
-    <h3 class="earlier">Earlier software engineering projects</h3>
-    <div class="grid">
-      <article class="card">
-        <div><h3>Fan art gallery</h3><p>A website where fans share their artwork, with a carousel, posts, widgets and an upload form. I built and deployed it.</p><div class="stack"><span>Next.js</span><span>GraphQL</span></div><a class="more" href="https://github.com/yuanqiwang/genshinfanart">View code</a></div>
-      </article>
-      <article class="card">
-        <div><h3>Music remix app</h3><p>A full-stack app, built with a team, where people listen to other users' music and remix it.</p><div class="stack"><span>Full stack</span><span>Team build</span></div><a class="more" href="https://github.com/rpp31-boc-atropos/SoundTok-Frontend">View code</a></div>
-      </article>
-      <article class="card">
-        <div><h3>E-commerce data service</h3><p>A back-end service for an online store that handles over 1,000 requests a second at under 10ms. I designed the schema, automated an ETL process for 20M+ rows with a MongoDB aggregation pipeline, and scaled it on AWS with NGINX load balancing and Redis caching.</p><div class="stack"><span>MongoDB</span><span>ETL</span><span>AWS</span><span>Redis</span></div><a class="more" href="https://github.com/yuanqiwang/micro-service-atelier">View code</a></div>
-      </article>
-      <article class="card">
-        <div><h3>Product Q&amp;A</h3><p>The questions-and-answers section of a store's product page, with scrolling content, modal pop-ups and search.</p><div class="stack"><span>React</span><span>Front end</span></div><a class="more" href="https://github.com/yuanqiwang/ecommerce-atelier">View code</a></div>
-      </article>
-    </div>
+    <details class="earlier">
+      <summary>Earlier software engineering projects</summary>
+      <ul class="plist">
+        <li><a href="https://github.com/yuanqiwang/genshinfanart">Fan art gallery</a><span>A site where fans share artwork. Next.js, GraphQL.</span></li>
+        <li><a href="https://github.com/rpp31-boc-atropos/SoundTok-Frontend">Music remix app</a><span>A team-built app for listening to and remixing music. Full stack.</span></li>
+        <li><a href="https://github.com/yuanqiwang/micro-service-atelier">E-commerce data service</a><span>A back end serving 1,000+ requests a second under 10ms; 20M+ row ETL. MongoDB, AWS, Redis.</span></li>
+        <li><a href="https://github.com/yuanqiwang/ecommerce-atelier">Product Q&amp;A</a><span>The Q&amp;A section of a store's product page. React.</span></li>
+      </ul>
+    </details>
   </div>
 </section>
 
@@ -241,15 +237,15 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
 <script>
 {
 const roles=[
-  {when:"Now",title:"Senior Data Engineer",org:"Google",text:"Own metrics from end to end: agree with product and engineering partners on what to measure, then build and run the production pipelines that compute it. Turn that data into tools people use every day, from internal apps on App Engine and self-serve AppSheet tools for non-technical teams to AI agents that take over recurring analysis."},
-  {when:"Fintech",title:"Product Analytics Manager, founding analytics member",org:"Lendbuzz",text:"Built the analytics function from the ground up: chose and rolled out a new BI tool, defined core metrics like the conversion funnel, and built the dashboards leadership used to decide. Launched the company's first A/B tests and experimentation guidelines, and led and mentored a team of analysts."},
-  {when:"Fintech",title:"Software Engineer, Link Success",org:"Plaid",text:"Built, tested and shipped features across the front end (TypeScript, React) and back end (Go) in a CI/CD environment, improving the experience and conversion for millions of users."},
-  {when:"Pharma",title:"Associate Manager, Insights and Analytics",org:"Astellas Pharma US · Chicago",text:"Drove growth strategy with cross-functional partners. Ran A/B tests and segmentation in SQL and Python, led dashboard development, and trained teams and vendors to use data well."},
-  {when:"Financial services",title:"Senior Data Science Analyst",org:"Discover Financial Services",text:"Forecast sales with statistical models and set up automated anomaly detection to catch revenue risks early. Built a predictive score to target personal-loan marketing, improved campaign attribution, and automated recurring reporting."},
-  {when:"Economic consulting",title:"Analyst / Senior Analyst",org:"Epsilon Economics",text:"Analyzed large datasets and built statistical models, such as ARIMA and regression, to support expert work in multi-million-dollar litigation, and presented findings to clients."}
+  {when:"Now",title:"Senior Data Engineer",org:"Google",sum:"Metrics and production pipelines end to end, and the apps, self-serve tools and AI agents built on them.",text:"Own metrics from end to end: agree with product and engineering partners on what to measure, then build and run the production pipelines that compute it. Turn that data into tools people use every day, from internal apps on App Engine and self-serve AppSheet tools for non-technical teams to AI agents that take over recurring analysis."},
+  {when:"Fintech",title:"Product Analytics Manager, founding analytics member",org:"Lendbuzz",sum:"Built the analytics function from the ground up and launched the company's first A/B tests.",text:"Built the analytics function from the ground up: chose and rolled out a new BI tool, defined core metrics like the conversion funnel, and built the dashboards leadership used to decide. Launched the company's first A/B tests and experimentation guidelines, and led and mentored a team of analysts."},
+  {when:"Fintech",title:"Software Engineer, Link Success",org:"Plaid",sum:"Shipped front-end and back-end features used by millions of people.",text:"Built, tested and shipped features across the front end (TypeScript, React) and back end (Go) in a CI/CD environment, improving the experience and conversion for millions of users."},
+  {when:"Pharma",title:"Associate Manager, Insights and Analytics",org:"Astellas Pharma US · Chicago",sum:"Ran the experiments, segmentation and dashboards behind growth strategy.",text:"Drove growth strategy with cross-functional partners. Ran A/B tests and segmentation in SQL and Python, led dashboard development, and trained teams and vendors to use data well."},
+  {when:"Financial services",title:"Senior Data Science Analyst",org:"Discover Financial Services",sum:"Forecasting, anomaly detection and predictive targeting for personal loans.",text:"Forecast sales with statistical models and set up automated anomaly detection to catch revenue risks early. Built a predictive score to target personal-loan marketing, improved campaign attribution, and automated recurring reporting."},
+  {when:"Economic consulting",title:"Analyst / Senior Analyst",org:"Epsilon Economics",sum:"Statistical models and analysis for expert work in major litigation.",text:"Analyzed large datasets and built statistical models, such as ARIMA and regression, to support expert work in multi-million-dollar litigation, and presented findings to clients."}
 ];
 const esc=s=>s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-document.getElementById("roles").innerHTML=roles.map(r=>`<li><div class="when">${esc(r.when)}</div><div><h3>${esc(r.title)}</h3><div class="org">${esc(r.org)}</div></div><p>${esc(r.text)}</p></li>`).join("");
+document.getElementById("roles").innerHTML=roles.map(r=>`<li><div class="when">${esc(r.when)}</div><div><h3>${esc(r.title)}</h3><div class="org">${esc(r.org)}</div></div><div><p>${esc(r.sum)}</p><details><summary>More</summary><p>${esc(r.text)}</p></details></div></li>`).join("");
 }
 </script>
 </body>
